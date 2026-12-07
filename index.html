@@ -505,29 +505,34 @@
     }
 
     /* 3D Skill nodes */
-    .skills-container {
+    .skills-visual {
       position: relative;
-      height: 320px;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
     }
 
-    #skills-canvas {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+    #about-canvas {
+      position: relative;
+      width: 100%;
+      height: 220px;
       z-index: 0;
     }
 
-    .skills-overlay {
+    .skills-list {
       position: relative;
       z-index: 10;
-      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
     }
 
     .skill-category {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.6rem 2rem;
+      padding: 1.4rem 1.75rem;
       transition: all var(--transition);
       backdrop-filter: blur(10px);
     }
@@ -535,7 +540,7 @@
     .skill-category:hover {
       border-color: var(--accent);
       background: var(--surface-2);
-      transform: translateY(-4px);
+      transform: translateY(-2px);
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
 
@@ -544,7 +549,7 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
 
     .skill-tags {
@@ -1034,53 +1039,51 @@
           </div>
         </div>
 
-        <div class="skills-container fade-up">
-          <div id="skills-canvas"></div>
-          <div class="skills-overlay">
-            <div class="skills-grid">
-              <div class="skill-category">
-                <div class="skill-cat-name">Languages</div>
-                <div class="skill-tags">
-                  <span class="skill-tag">Python</span>
-                  <span class="skill-tag">SQL</span>
-                  <span class="skill-tag">JavaScript</span>
-                </div>
+        <div class="skills-visual fade-up">
+          <div id="about-canvas"></div>
+          <div class="skills-list">
+            <div class="skill-category">
+              <div class="skill-cat-name">Languages</div>
+              <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">JavaScript</span>
               </div>
-              <div class="skill-category">
-                <div class="skill-cat-name">AI / ML</div>
-                <div class="skill-tags">
-                  <span class="skill-tag">Machine Learning</span>
-                  <span class="skill-tag">Deep Learning</span>
-                  <span class="skill-tag">Computer Vision</span>
-                  <span class="skill-tag">NLP</span>
-                  <span class="skill-tag">RAG</span>
-                  <span class="skill-tag">Transformers</span>
-                </div>
+            </div>
+            <div class="skill-category">
+              <div class="skill-cat-name">AI / ML</div>
+              <div class="skill-tags">
+                <span class="skill-tag">Machine Learning</span>
+                <span class="skill-tag">Deep Learning</span>
+                <span class="skill-tag">Computer Vision</span>
+                <span class="skill-tag">NLP</span>
+                <span class="skill-tag">RAG</span>
+                <span class="skill-tag">Transformers</span>
               </div>
-              <div class="skill-category">
-                <div class="skill-cat-name">Frameworks &amp; Tools</div>
-                <div class="skill-tags">
-                  <span class="skill-tag">PyTorch</span>
-                  <span class="skill-tag">TensorFlow</span>
-                  <span class="skill-tag">scikit-learn</span>
-                  <span class="skill-tag">OpenCV</span>
-                  <span class="skill-tag">YOLOv8</span>
-                  <span class="skill-tag">FastAPI</span>
-                  <span class="skill-tag">React.js</span>
-                  <span class="skill-tag">Streamlit</span>
-                  <span class="skill-tag">MLflow</span>
-                </div>
+            </div>
+            <div class="skill-category">
+              <div class="skill-cat-name">Frameworks &amp; Tools</div>
+              <div class="skill-tags">
+                <span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">TensorFlow</span>
+                <span class="skill-tag">scikit-learn</span>
+                <span class="skill-tag">OpenCV</span>
+                <span class="skill-tag">YOLOv8</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">React.js</span>
+                <span class="skill-tag">Streamlit</span>
+                <span class="skill-tag">MLflow</span>
               </div>
-              <div class="skill-category">
-                <div class="skill-cat-name">Infrastructure</div>
-                <div class="skill-tags">
-                  <span class="skill-tag">TensorRT</span>
-                  <span class="skill-tag">CUDA</span>
-                  <span class="skill-tag">FAISS</span>
-                  <span class="skill-tag">SQLite</span>
-                  <span class="skill-tag">Ollama</span>
-                  <span class="skill-tag">Git</span>
-                </div>
+            </div>
+            <div class="skill-category">
+              <div class="skill-cat-name">Infrastructure</div>
+              <div class="skill-tags">
+                <span class="skill-tag">TensorRT</span>
+                <span class="skill-tag">CUDA</span>
+                <span class="skill-tag">FAISS</span>
+                <span class="skill-tag">SQLite</span>
+                <span class="skill-tag">Ollama</span>
+                <span class="skill-tag">Git</span>
               </div>
             </div>
           </div>
@@ -1517,7 +1520,7 @@
 
     // ===== THREE.JS SKILLS FLOATING NODES =====
     (function() {
-      const container = document.getElementById('skills-canvas');
+      const container = document.getElementById('about-canvas');
       if (!container) return;
 
       let scene, camera, renderer, particles;
