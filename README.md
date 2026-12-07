@@ -1,4 +1,4 @@
-# Sreevathsan S — Portfolio
+# S. Sreevathsan — Portfolio
 
 A stunning, minimal portfolio website built with pure HTML/CSS/JS.
 
