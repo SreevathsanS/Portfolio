@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="neural">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,47 +10,47 @@
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.min.js"></script>
   <style>
-    /* ===== DESIGN TOKENS ===== */
+    /* ===== NEURAL CYBERPUNK THEME ===== */
     :root {
-      --bg: #09090b;
-      --surface: #111113;
-      --surface-2: #1a1a1e;
-      --border: rgba(255, 255, 255, 0.05);
-      --text: #e8e8ea;
-      --text-muted: #8a8a92;
-      --text-dim: #55555e;
-      --accent: #e8c547;
-      --accent-dim: #b8a03e;
-      --accent-2: #4ec9b0;
-      --radius: 0.8rem;
+      --bg: #050507;
+      --surface: #0a0a0f;
+      --surface-2: #12121a;
+      --border: rgba(139, 92, 246, 0.15);
+      --text: #e4e4e7;
+      --text-muted: #71717a;
+      --text-dim: #4b4b59;
+      --accent: #8b5cf6;
+      --accent-2: #06b6d4;
+      --accent-3: #f472b6;
+      --radius: 1rem;
       --transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-      --max-width: 1100px;
+      --max-width: 1200px;
     }
 
     [data-theme="light"] {
-      --bg: #f7f5f0;
-      --surface: #efeae0;
-      --surface-2: #e6dcc8;
-      --border: rgba(0, 0, 0, 0.08);
-      --text: #2a2420;
-      --text-muted: #6b6158;
-      --text-dim: #9a8f85;
-      --accent: #c0392b;
-      --accent-dim: #9a3024;
-      --accent-2: #1a5276;
+      --bg: #fafafa;
+      --surface: #f1f1f3;
+      --surface-2: #e7e7ea;
+      --border: rgba(139, 92, 246, 0.2);
+      --text: #18181b;
+      --text-muted: #52525b;
+      --text-dim: #a1a1aa;
+      --accent: #7c3aed;
+      --accent-2: #0891b2;
+      --accent-3: #db2777;
     }
 
     [data-theme="terminal"] {
-      --bg: #050f05;
-      --surface: #0a180a;
-      --surface-2: #0f200f;
-      --border: rgba(0, 255, 65, 0.12);
-      --text: #a8ff80;
-      --text-muted: #4a8a40;
-      --text-dim: #2a5228;
-      --accent: #00ff41;
-      --accent-dim: #00cc34;
-      --accent-2: #00ffff;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #141414;
+      --border: rgba(16, 185, 129, 0.2);
+      --text: #a3fca3;
+      --text-muted: #4ade80;
+      --text-dim: #22c55e;
+      --accent: #10b981;
+      --accent-2: #22d3ee;
+      --accent-3: #f472b6;
     }
 
     /* ===== RESET & BASE ===== */
@@ -69,14 +69,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Substrate noise texture */
+    /* Background grid */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-color: var(--bg);
       pointer-events: none;
       z-index: 0;
+      opacity: 0.4;
     }
 
     /* ===== LAYOUT ===== */
@@ -85,7 +90,7 @@
       margin: 0 auto;
       padding: 0 2rem;
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
 
     /* ===== NAV ===== */
@@ -94,15 +99,15 @@
       top: 0; left: 0; right: 0;
       z-index: 100;
       padding: 1.1rem 0;
-      background: rgba(9, 9, 11, 0.7);
+      background: rgba(5, 5, 7, 0.6);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: background var(--transition), border-color var(--transition);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: all var(--transition);
     }
 
-    [data-theme="light"] nav { background: rgba(247, 245, 240, 0.7); }
-    [data-theme="terminal"] nav { background: rgba(5, 15, 5, 0.7); }
+    [data-theme="light"] nav { background: rgba(250, 250, 250, 0.6); }
+    [data-theme="terminal"] nav { background: rgba(0, 0, 0, 0.6); }
 
     .nav-inner {
       display: flex;
@@ -113,17 +118,33 @@
     .nav-logo {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .nav-logo span { color: var(--accent); }
 
+    .nav-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 2.5rem;
       list-style: none;
       align-items: center;
     }
@@ -132,29 +153,47 @@
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.75rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      transition: color var(--transition);
+      transition: all var(--transition);
+      position: relative;
     }
 
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
 
     /* Theme toggle */
     .theme-switcher {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.3rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 44px;
-      padding: 0.22rem;
+      border-radius: 50px;
+      padding: 0.2rem;
     }
 
     .theme-btn {
       background: none;
       border: none;
-      border-radius: 44px;
-      padding: 0.32rem 0.75rem;
-      font-size: 0.68rem;
+      border-radius: 50px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.65rem;
       font-family: 'DM Mono', monospace;
       color: var(--text-dim);
       transition: all var(--transition);
@@ -167,7 +206,7 @@
       background: var(--accent);
       color: var(--bg);
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      box-shadow: 0 0 15px var(--accent);
     }
 
     .theme-btn:hover:not(.active) { color: var(--text); }
@@ -177,23 +216,23 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding-top: 6rem;
+      padding-top: 5rem;
       position: relative;
       overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 3rem;
+      grid-template-columns: 1fr 460px;
+      gap: 4rem;
       align-items: center;
     }
 
     .hero-eyebrow {
       font-size: 0.65rem;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.35em;
       color: var(--accent);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -210,17 +249,17 @@
 
     .hero-name {
       font-family: 'Fraunces', serif;
-      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
       font-weight: 800;
-      line-height: 0.92;
-      letter-spacing: -0.03em;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
       color: var(--text);
       margin-bottom: 0.75rem;
     }
 
     .hero-name .line2 {
       color: transparent;
-      -webkit-text-stroke: 1.25px var(--text-dim);
+      -webkit-text-stroke: 1.5px var(--text-dim);
       font-weight: 400;
     }
 
@@ -228,23 +267,23 @@
       font-family: 'Fraunces', serif;
       font-style: italic;
       font-weight: 300;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--accent-2);
       margin: 1rem 0 1.5rem;
     }
 
     .hero-desc {
       color: var(--text-muted);
-      max-width: 440px;
-      font-size: 0.9rem;
-      line-height: 1.9;
+      max-width: 460px;
+      font-size: 0.95rem;
+      line-height: 2;
       margin-bottom: 0;
     }
 
     .hero-cta {
       display: flex;
       gap: 1rem;
-      margin-top: 2.75rem;
+      margin-top: 3rem;
       flex-wrap: wrap;
     }
 
@@ -252,95 +291,100 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.85rem 1.9rem;
+      padding: 0.9rem 2rem;
       background: var(--accent);
       color: var(--bg);
       font-family: 'DM Mono', monospace;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-decoration: none;
       border: none;
-      border-radius: var(--radius);
+      border-radius: 50px;
       transition: all var(--transition);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-      filter: brightness(1.08);
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+      filter: brightness(1.1);
     }
 
     .btn-outline {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.85rem 1.9rem;
+      padding: 0.9rem 2rem;
       background: transparent;
       color: var(--text);
       font-family: 'DM Mono', monospace;
       font-size: 0.8rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-decoration: none;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 50px;
       transition: all var(--transition);
     }
 
     .btn-outline:hover {
       border-color: var(--accent);
       color: var(--accent);
+      background: rgba(139, 92, 246, 0.1);
     }
 
-    /* Neural network visual — the one bold element */
+    /* 3D Canvas container */
     .hero-visual {
       position: relative;
-      height: 460px;
+      height: 520px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    #nn-canvas {
+    #hero-canvas {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      max-width: 420px;
-      max-height: 420px;
+      max-width: 460px;
+      max-height: 460px;
       z-index: 0;
     }
 
     .hero-tag {
       position: absolute;
-      top: 28px;
-      left: -34px;
+      top: 32px;
+      left: -38px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--accent-2);
       font-size: 0.65rem;
-      padding: 0.55rem 1rem;
-      letter-spacing: 0.12em;
+      padding: 0.6rem 1.1rem;
+      letter-spacing: 0.15em;
       font-family: 'DM Mono', monospace;
-      border-radius: var(--radius);
-      transform: rotate(-3deg);
+      border-radius: 8px;
+      transform: rotate(-4deg);
       transform-origin: left center;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
     .hero-badge {
       position: absolute;
-      bottom: 34px;
-      right: -24px;
+      bottom: 38px;
+      right: -28px;
       background: var(--accent);
       color: var(--bg);
       font-size: 0.65rem;
-      padding: 0.55rem 1rem;
-      letter-spacing: 0.12em;
+      padding: 0.6rem 1.1rem;
+      letter-spacing: 0.15em;
       font-family: 'DM Mono', monospace;
       font-weight: 700;
-      border-radius: var(--radius);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
-      transform: rotate(3deg);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      transform: rotate(4deg);
       transform-origin: right center;
+      z-index: 10;
     }
 
     .scroll-hint {
@@ -354,35 +398,36 @@
       gap: 0.5rem;
       color: var(--text-dim);
       font-size: 0.65rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       animation: scrollBounce 2s infinite;
+      z-index: 10;
     }
 
     .scroll-hint::after {
       content: '';
       width: 1px;
-      height: 44px;
+      height: 48px;
       background: linear-gradient(to bottom, var(--text-dim), transparent);
     }
 
     @keyframes scrollBounce {
       0%, 100% { opacity: 0.45; transform: translateX(-50%) translateY(0); }
-      50% { opacity: 0.9; transform: translateX(-50%) translateY(5px); }
+      50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
     }
 
     /* ===== SECTIONS ===== */
     section {
-      padding: 7rem 0;
+      padding: 8rem 0;
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
 
     .section-label {
       font-size: 0.65rem;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.35em;
       color: var(--accent);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -394,64 +439,57 @@
       flex: 1;
       height: 1px;
       background: var(--border);
-      max-width: 70px;
+      max-width: 80px;
     }
 
     .section-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2rem, 5vw, 3.6rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
       line-height: 1;
       color: var(--text);
-      margin-bottom: 3.5rem;
+      margin-bottom: 4rem;
     }
 
-    /* ===== ABOUT / SKILLS ===== */
+    /* ===== ABOUT ===== */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4.5rem;
+      gap: 5rem;
       align-items: start;
     }
 
     .about-text p {
       color: var(--text-muted);
-      margin-bottom: 1.4rem;
-      font-size: 0.92rem;
-      line-height: 2;
+      margin-bottom: 1.6rem;
+      font-size: 0.95rem;
+      line-height: 2.1;
     }
 
     .stat-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-top: 2.5rem;
+      gap: 2px;
+      margin-top: 3rem;
       background: var(--border);
       border-radius: var(--radius);
       overflow: hidden;
     }
 
     .stat-item {
-      padding: 1.75rem 1.25rem;
+      padding: 2rem 1.5rem;
       background: var(--surface);
       text-align: center;
       position: relative;
+      border-right: 1px solid var(--border);
     }
 
-    .stat-item::after {
-      content: '';
-      position: absolute;
-      top: 1.25rem; right: 0; bottom: 1.25rem;
-      width: 1px;
-      background: var(--border);
-    }
-
-    .stat-item:last-child::after { display: none; }
+    .stat-item:last-child { border-right: none; }
 
     .stat-num {
       font-family: 'Syne', sans-serif;
-      font-size: 2.1rem;
+      font-size: 2.4rem;
       font-weight: 800;
       color: var(--accent);
       display: block;
@@ -459,51 +497,66 @@
     }
 
     .stat-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--text-dim);
-      margin-top: 0.5rem;
+      margin-top: 0.6rem;
     }
 
-    /* Skills */
-    .skills-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
+    /* 3D Skill nodes */
+    .skills-container {
+      position: relative;
+      height: 320px;
+    }
+
+    #skills-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+
+    .skills-overlay {
+      position: relative;
+      z-index: 10;
+      padding-top: 1rem;
     }
 
     .skill-category {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.4rem 1.75rem;
-      transition: border-color var(--transition), transform var(--transition);
+      padding: 1.6rem 2rem;
+      transition: all var(--transition);
+      backdrop-filter: blur(10px);
     }
 
     .skill-category:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
+      background: var(--surface-2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
 
     .skill-cat-name {
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 1.2rem;
     }
 
     .skill-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     .skill-tag {
-      padding: 0.3rem 0.75rem;
+      padding: 0.35rem 0.85rem;
       border: 1px solid var(--border);
-      border-radius: 30px;
+      border-radius: 40px;
       background: var(--surface-2);
       font-size: 0.7rem;
       color: var(--text-muted);
@@ -514,7 +567,7 @@
     .skill-tag:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(232, 197, 71, 0.08);
+      background: rgba(139, 92, 246, 0.1);
     }
 
     /* ===== PROJECTS ===== */
@@ -529,25 +582,41 @@
     .project-card {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 2.75rem 3rem;
+      padding: 3rem 3.5rem;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 2.5rem;
+      gap: 3rem;
       align-items: center;
-      transition: background var(--transition);
+      transition: all var(--transition);
+      position: relative;
     }
 
     .project-card:last-child { border-bottom: none; }
 
-    .project-card:hover { background: var(--surface-2); }
+    .project-card:hover {
+      background: var(--surface-2);
+      transform: translateX(8px);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .project-card:hover::before { opacity: 1; }
 
     .project-name {
       font-family: 'Syne', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       color: var(--text);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
     }
 
     .project-tagline {
@@ -555,23 +624,23 @@
       font-style: italic;
       font-weight: 300;
       color: var(--accent-2);
-      margin-bottom: 1.25rem;
-      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.95rem;
       display: block;
     }
 
     .project-desc {
       color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.9;
-      max-width: 520px;
-      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 2;
+      max-width: 540px;
+      margin-bottom: 1.75rem;
     }
 
     .project-metrics {
       display: flex;
-      gap: 1.75rem;
-      margin-bottom: 1.5rem;
+      gap: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .metric {
@@ -581,30 +650,30 @@
 
     .metric-val {
       font-family: 'Syne', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--accent);
     }
 
     .metric-label {
-      font-size: 0.62rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--text-dim);
     }
 
     .project-tech {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     .tech-tag {
-      padding: 0.28rem 0.7rem;
+      padding: 0.35rem 0.8rem;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 30px;
-      font-size: 0.68rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
       color: var(--text-muted);
       letter-spacing: 0.04em;
       transition: all var(--transition);
@@ -619,26 +688,27 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       transition: all var(--transition);
       align-self: flex-start;
-      margin-top: 2.25rem;
+      margin-top: 2.5rem;
     }
 
     .project-link:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(232, 197, 71, 0.06);
+      background: rgba(139, 92, 246, 0.1);
+      transform: rotate(-6deg);
     }
 
     .view-all {
-      margin-top: 1rem;
+      margin-top: 2rem;
       text-align: center;
     }
 
@@ -654,11 +724,12 @@
 
     .exp-item {
       display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 3rem;
-      padding: 2.75rem 3rem;
+      grid-template-columns: 220px 1fr;
+      gap: 3.5rem;
+      padding: 3rem 3.5rem;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
+      transition: background var(--transition);
     }
 
     .exp-item:last-child { border-bottom: none; }
@@ -666,41 +737,41 @@
     .exp-item:hover { background: var(--surface-2); }
 
     .exp-date {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--text-dim);
-      letter-spacing: 0.08em;
-      padding-top: 0.3rem;
+      letter-spacing: 0.1em;
+      padding-top: 0.4rem;
     }
 
     .exp-company {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--accent-2);
-      margin-top: 0.4rem;
-      letter-spacing: 0.06em;
+      margin-top: 0.5rem;
+      letter-spacing: 0.08em;
     }
 
     .exp-role {
       font-family: 'Syne', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       color: var(--text);
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
 
     .exp-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.8rem;
     }
 
     .exp-bullets li {
       color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.7;
+      font-size: 0.9rem;
+      line-height: 1.8;
       display: flex;
-      gap: 0.9rem;
+      gap: 1rem;
       align-items: flex-start;
     }
 
@@ -708,15 +779,14 @@
       content: '▸';
       color: var(--accent);
       flex-shrink: 0;
-      font-size: 0.85rem;
-      margin-top: 0.02rem;
+      font-size: 0.9rem;
     }
 
     /* ===== CERTS ===== */
     .certs-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
+      gap: 2px;
       background: var(--border);
       border-radius: var(--radius);
       overflow: hidden;
@@ -725,51 +795,54 @@
     .cert-card {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 2rem 2.5rem;
-      transition: background var(--transition);
+      padding: 2.25rem 2.75rem;
+      transition: all var(--transition);
     }
 
     .cert-card:last-child { border-bottom: none; }
 
-    .cert-card:hover { background: var(--surface-2); }
+    .cert-card:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
 
     .cert-icon {
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
       display: block;
     }
 
     .cert-name {
       font-family: 'Syne', sans-serif;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       color: var(--text);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
       display: block;
     }
 
     .cert-issuer {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--text-dim);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     /* ===== CONTACT ===== */
     .contact-section {
       text-align: center;
-      padding: 7rem 0;
+      padding: 8rem 0;
     }
 
     .contact-headline {
       font-family: 'Fraunces', serif;
-      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
       font-weight: 800;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.05em;
       line-height: 0.95;
       color: var(--text);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.4rem;
     }
 
     .contact-headline em {
@@ -781,10 +854,10 @@
 
     .contact-sub {
       color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 420px;
-      margin: 0 auto 2.75rem;
-      line-height: 1.8;
+      font-size: 0.95rem;
+      max-width: 440px;
+      margin: 0 auto 3rem;
+      line-height: 1.9;
     }
 
     .contact-links {
@@ -798,12 +871,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.85rem 1.7rem;
+      padding: 0.9rem 1.8rem;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 50px;
       color: var(--text-muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       text-decoration: none;
       transition: all var(--transition);
@@ -812,6 +885,7 @@
     .contact-link:hover {
       border-color: var(--accent);
       color: var(--accent);
+      background: rgba(139, 92, 246, 0.1);
     }
 
     .contact-link.primary {
@@ -819,32 +893,34 @@
       border-color: var(--accent);
       color: var(--bg);
       font-weight: 700;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
     }
 
     .contact-link.primary:hover {
       opacity: 0.9;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
     }
 
     /* ===== FOOTER ===== */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2.5rem 0;
+      padding: 3rem 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       color: var(--text-dim);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
 
     /* ===== ANIMATIONS ===== */
     .fade-up {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     .fade-up.visible {
@@ -854,29 +930,50 @@
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .hero-visual { order: -1; height: 320px; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .exp-item { grid-template-columns: 1fr; gap: 1.5rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { order: -1; height: 340px; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 2rem; }
       .certs-grid { grid-template-columns: 1fr; }
       .project-card { grid-template-columns: 1fr; padding: 2rem; }
       .nav-links { display: none; }
       .stat-row { grid-template-columns: 1fr; }
-      .stat-item::after { display: none; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
     }
 
     @media (max-width: 600px) {
-      .hero-name { font-size: clamp(2.2rem, 10vw, 3.8rem); }
-      .hero-desc { font-size: 0.82rem; }
+      .hero-name { font-size: clamp(2.2rem, 11vw, 3.8rem); }
+      .hero-desc { font-size: 0.85rem; }
       .project-card { padding: 1.5rem; }
       .exp-item { padding: 2rem; }
       .cert-card { padding: 1.5rem; }
       .container { padding: 0 1.25rem; }
+      .hero-tag { position: relative; top: auto; left: auto; bottom: 1rem; transform: none; margin-bottom: 1rem; }
+      .hero-badge { position: relative; bottom: auto; right: auto; transform: none; margin-top: 1rem; }
     }
   </style>
 </head>
 <body>
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">S<span>.</span>reevathsan<div class="nav-dot"></div></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="theme-switcher">
+        <button class="theme-btn active" data-t="neural" onclick="setTheme('neural')">Neural</button>
+        <button class="theme-btn" data-t="light" onclick="setTheme('light')">Light</button>
+        <button class="theme-btn" data-t="terminal" onclick="setTheme('terminal')">Term</button>
+      </div>
+    </div>
+  </nav>
+
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="container">
@@ -899,8 +996,8 @@
           </div>
         </div>
         <div class="hero-visual fade-up">
-          <div class="hero-tag">// AI/ML Engineer</div>
-          <div id="nn-canvas"></div>
+          <div class="hero-tag">// Neural Network</div>
+          <div id="hero-canvas"></div>
           <div class="hero-badge">Open to Work</div>
         </div>
       </div>
@@ -937,49 +1034,54 @@
           </div>
         </div>
 
-        <div class="skills-grid fade-up">
-          <div class="skill-category">
-            <div class="skill-cat-name">Languages</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">JavaScript</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <div class="skill-cat-name">AI / ML</div>
-            <div class="skill-tags">
-              <span class="skill-tag">Machine Learning</span>
-              <span class="skill-tag">Deep Learning</span>
-              <span class="skill-tag">Computer Vision</span>
-              <span class="skill-tag">NLP</span>
-              <span class="skill-tag">RAG</span>
-              <span class="skill-tag">Transformers</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <div class="skill-cat-name">Frameworks &amp; Tools</div>
-            <div class="skill-tags">
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">TensorFlow</span>
-              <span class="skill-tag">scikit-learn</span>
-              <span class="skill-tag">OpenCV</span>
-              <span class="skill-tag">YOLOv8</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">Streamlit</span>
-              <span class="skill-tag">MLflow</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <div class="skill-cat-name">Infrastructure</div>
-            <div class="skill-tags">
-              <span class="skill-tag">TensorRT</span>
-              <span class="skill-tag">CUDA</span>
-              <span class="skill-tag">FAISS</span>
-              <span class="skill-tag">SQLite</span>
-              <span class="skill-tag">Ollama</span>
-              <span class="skill-tag">Git</span>
+        <div class="skills-container fade-up">
+          <div id="skills-canvas"></div>
+          <div class="skills-overlay">
+            <div class="skills-grid">
+              <div class="skill-category">
+                <div class="skill-cat-name">Languages</div>
+                <div class="skill-tags">
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">SQL</span>
+                  <span class="skill-tag">JavaScript</span>
+                </div>
+              </div>
+              <div class="skill-category">
+                <div class="skill-cat-name">AI / ML</div>
+                <div class="skill-tags">
+                  <span class="skill-tag">Machine Learning</span>
+                  <span class="skill-tag">Deep Learning</span>
+                  <span class="skill-tag">Computer Vision</span>
+                  <span class="skill-tag">NLP</span>
+                  <span class="skill-tag">RAG</span>
+                  <span class="skill-tag">Transformers</span>
+                </div>
+              </div>
+              <div class="skill-category">
+                <div class="skill-cat-name">Frameworks &amp; Tools</div>
+                <div class="skill-tags">
+                  <span class="skill-tag">PyTorch</span>
+                  <span class="skill-tag">TensorFlow</span>
+                  <span class="skill-tag">scikit-learn</span>
+                  <span class="skill-tag">OpenCV</span>
+                  <span class="skill-tag">YOLOv8</span>
+                  <span class="skill-tag">FastAPI</span>
+                  <span class="skill-tag">React.js</span>
+                  <span class="skill-tag">Streamlit</span>
+                  <span class="skill-tag">MLflow</span>
+                </div>
+              </div>
+              <div class="skill-category">
+                <div class="skill-cat-name">Infrastructure</div>
+                <div class="skill-tags">
+                  <span class="skill-tag">TensorRT</span>
+                  <span class="skill-tag">CUDA</span>
+                  <span class="skill-tag">FAISS</span>
+                  <span class="skill-tag">SQLite</span>
+                  <span class="skill-tag">Ollama</span>
+                  <span class="skill-tag">Git</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1228,16 +1330,13 @@
       localStorage.setItem('portfolio-theme', t);
     }
 
-    // Init theme
-    const saved = localStorage.getItem('portfolio-theme') || 'dark';
+    const saved = localStorage.getItem('portfolio-theme') || 'neural';
     setTheme(saved);
 
     // ===== SCROLL ANIMATIONS =====
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-        }
+        if (e.isIntersecting) e.target.classList.add('visible');
       });
     }, { threshold: 0.1 });
 
@@ -1246,7 +1345,6 @@
       observer.observe(el);
     });
 
-    // Trigger hero immediately
     document.querySelectorAll('.hero .fade-up').forEach(el => {
       setTimeout(() => el.classList.add('visible'), 100);
     });
@@ -1261,76 +1359,38 @@
         if (scrollY >= top && scrollY < bottom) {
           document.querySelectorAll('.nav-links a').forEach(a => {
             a.style.color = '';
-            if (a.getAttribute('href') === '#' + sec.id) {
-              a.style.color = 'var(--accent)';
-            }
+            if (a.getAttribute('href') === '#' + sec.id) a.style.color = 'var(--accent)';
           });
         }
       });
     });
 
-    // ===== NEURAL NETWORK INTERACTION =====
-    const nodes = document.querySelectorAll('.nn-node');
-    const connections = document.querySelectorAll('.nn-connection');
-    const labels = document.querySelectorAll('.nn-label');
-
-    nodes.forEach(node => {
-      node.addEventListener('mouseenter', () => {
-        node.classList.add('active');
-        const cx = +node.getAttribute('cx');
-        const cy = +node.getAttribute('cy');
-        connections.forEach(conn => {
-          const x1 = +conn.getAttribute('x1');
-          const y1 = +conn.getAttribute('y1');
-          const x2 = +conn.getAttribute('x2');
-          const y2 = +conn.getAttribute('y2');
-          if ((x1 === cx && y1 === cy) || (x2 === cx && y2 === cy)) {
-            conn.classList.add('active');
-          }
-        });
-        labels.forEach(label => {
-          const lx = +label.getAttribute('x');
-          const ly = +label.getAttribute('y');
-          if (Math.abs(lx - cx) < 15 && Math.abs(ly - cy) < 15) {
-            label.classList.add('active');
-          }
-        });
-      });
-      node.addEventListener('mouseleave', () => {
-        node.classList.remove('active');
-        connections.forEach(conn => conn.classList.remove('active'));
-        labels.forEach(label => label.classList.remove('active'));
-      });
-    });
-
-    // ===== THREE.JS 3D NEURAL NETWORK =====
+    // ===== THREE.JS HERO NEURAL NETWORK =====
     (function() {
-      const container = document.getElementById('nn-canvas');
+      const container = document.getElementById('hero-canvas');
       if (!container) return;
 
-      let scene, camera, renderer, nodesMesh, linesMesh, nodesGroup, linesGroup;
-      let nodeObjects = [], connectionObjects = [];
+      let scene, camera, renderer, nodesGroup, linesGroup;
+      let nodes = [], connections = [];
       let mouse = new THREE.Vector2(-100, -100);
       let raycaster = new THREE.Raycaster();
-      let animationId;
 
-      const nodeColor = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
-      const nodeColorDim = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--text-dim').trim());
-      const bgColor = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+      const accent = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+      const dim = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--text-dim').trim());
+      const bg = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
 
-      // Network layout: 3 layers
       const layers = [
-        { x: -2.5, count: 3, label: 'input' },
-        { x: 0, count: 4, label: 'hidden' },
-        { x: 2.5, count: 3, label: 'output' }
+        { x: -2.2, count: 3 },
+        { x: 0, count: 5 },
+        { x: 2.2, count: 3 }
       ];
 
       function init() {
         scene = new THREE.Scene();
-        scene.background = bgColor;
-        scene.fog = new THREE.Fog(bgColor, 2, 8);
+        scene.background = bg;
+        scene.fog = new THREE.Fog(bg, 2, 10);
 
-        camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
         camera.position.set(0, 0, 7);
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -1343,149 +1403,226 @@
         scene.add(nodesGroup);
         scene.add(linesGroup);
 
-        // Ambient light
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-        scene.add(ambientLight);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+        const pl = new THREE.PointLight(0xffffff, 1);
+        pl.position.set(5, 5, 5);
+        scene.add(pl);
 
-        // Point light
-        const pointLight = new THREE.PointLight(0xffffff, 1);
-        pointLight.position.set(5, 5, 5);
-        scene.add(pointLight);
+        const nodeGeo = new THREE.SphereGeometry(0.09, 16, 16);
+        const nodeMat = new THREE.MeshStandardMaterial({ color: dim, roughness: 0.2 });
 
-        // Create nodes
-        const nodeGeo = new THREE.SphereGeometry(0.08, 16, 16);
-        const nodeMat = new THREE.MeshStandardMaterial({ color: nodeColorDim, roughness: 0.2, metalness: 0.1 });
-
-        let nodeId = 0;
-        layers.forEach((layer, layerIdx) => {
-          const startY = -(layer.count - 1) * 0.5;
+        let id = 0;
+        layers.forEach((layer, li) => {
+          const startY = -(layer.count - 1) * 0.55;
           for (let i = 0; i < layer.count; i++) {
-            const node = new THREE.Mesh(nodeGeo, nodeMat);
-            node.position.set(layer.x, startY + i * 0.5, (Math.random() - 0.5) * 0.5);
-            node.userData = { id: nodeId++, layer: layerIdx, index: i, originalY: node.position.y };
-            nodesGroup.add(node);
-            nodeObjects.push(node);
+            const n = new THREE.Mesh(nodeGeo, nodeMat);
+            n.position.set(layer.x, startY + i * 0.55, (Math.random() - 0.5) * 0.6);
+            n.userData = { id: id++, layer: li, origY: n.position.y };
+            nodesGroup.add(n);
+            nodes.push(n);
           }
         });
 
-        // Create connections between adjacent layers
-        const lineGeo = new THREE.BufferGeometry();
-        const lineMat = new THREE.LineBasicMaterial({ color: 0x444444, transparent: true, opacity: 0.3 });
-
-        const positions = [];
-        const lineUserData = [];
+        const linePositions = [];
+        const lineData = [];
 
         for (let l = 0; l < layers.length - 1; l++) {
-          const layerA = layers[l];
-          const layerB = layers[l + 1];
-          const nodesA = nodeObjects.filter(n => n.userData.layer === l);
-          const nodesB = nodeObjects.filter(n => n.userData.layer === l + 1);
-
-          nodesA.forEach(a => {
-            nodesB.forEach(b => {
-              positions.push(a.position.x, a.position.y, a.position.z);
-              positions.push(b.position.x, b.position.y, b.position.z);
-              lineUserData.push({ a: a, b: b, active: false });
+          const na = nodes.filter(n => n.userData.layer === l);
+          const nb = nodes.filter(n => n.userData.layer === l + 1);
+          na.forEach(a => {
+            nb.forEach(b => {
+              linePositions.push(a.position.x, a.position.y, a.position.z);
+              linePositions.push(b.position.x, b.position.y, b.position.z);
+              lineData.push({ a, b });
             });
           });
         }
 
-        lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        const lineGeo = new THREE.BufferGeometry();
+        lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+        const lineMat = new THREE.LineBasicMaterial({ color: 0x333333, transparent: true, opacity: 0.25 });
         linesMesh = new THREE.LineSegments(lineGeo, lineMat);
         linesGroup.add(linesMesh);
-        connectionObjects = lineUserData;
+        connections = lineData;
 
-        // Responsive
-        window.addEventListener('resize', onWindowResize);
-        container.addEventListener('mousemove', onMouseMove);
-        container.addEventListener('mouseleave', () => { mouse.set(-100, -100); });
+        window.addEventListener('resize', onResize);
+        container.addEventListener('mousemove', onMove);
+        container.addEventListener('mouseleave', () => mouse.set(-100, -100));
 
         animate();
       }
 
-      function onWindowResize() {
+      let linesMesh;
+
+      function onResize() {
         camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(container.clientWidth, container.clientHeight);
       }
 
-      function onMouseMove(event) {
-        const rect = container.getBoundingClientRect();
-        mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-        mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      function onMove(e) {
+        const r = container.getBoundingClientRect();
+        mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
       }
 
       function animate() {
-        animationId = requestAnimationFrame(animate);
+        requestAnimationFrame(animate);
+        const t = performance.now() * 0.001;
 
-        const time = performance.now() * 0.001;
-
-        // Slow auto-rotation
-        nodesGroup.rotation.y = Math.sin(time * 0.3) * 0.3;
-        nodesGroup.rotation.x = Math.cos(time * 0.2) * 0.1;
+        nodesGroup.rotation.y = Math.sin(t * 0.25) * 0.35;
+        nodesGroup.rotation.x = Math.cos(t * 0.2) * 0.15;
         linesGroup.rotation.y = nodesGroup.rotation.y;
         linesGroup.rotation.x = nodesGroup.rotation.x;
 
-        // Raycasting for hover
         raycaster.setFromCamera(mouse, camera);
-        const intersects = raycaster.intersectObjects(nodeObjects);
+        const hits = raycaster.intersectObjects(nodes);
 
-        // Reset all
-        nodeObjects.forEach(n => {
-          n.material.color.set(nodeColorDim);
+        nodes.forEach(n => {
+          n.material.color.set(dim);
           n.scale.setScalar(1);
         });
-        connectionObjects.forEach(c => { c.active = false; });
+        connections.forEach(c => c.active = false);
 
-        if (intersects.length > 0) {
-          const hit = intersects[0].object;
-          hit.material.color.set(nodeColor);
-          hit.scale.setScalar(1.5);
-
-          // Highlight connections
-          connectionObjects.forEach(c => {
-            if (c.a === hit || c.b === hit) {
-              c.active = true;
-            }
-          });
+        if (hits.length > 0) {
+          const h = hits[0].object;
+          h.material.color.set(accent);
+          h.scale.setScalar(1.6);
+          connections.forEach(c => { if (c.a === h || c.b === h) c.active = true; });
         }
 
-        // Update line colors based on active state
-        const colors = linesMesh.geometry.attributes.position;
-        // We need to update vertex colors - simpler approach: recreate material opacity
-        // Since LineSegments doesn't support per-segment color easily without BufferAttribute colors,
-        // we'll animate all lines subtly instead
-        const pulse = Math.sin(time * 2) * 0.3 + 0.7;
+        const pulse = Math.sin(t * 3) * 0.4 + 0.6;
         linesMesh.material.opacity = pulse * 0.3;
 
-        if (intersects.length > 0) {
-          linesMesh.material.color.set(nodeColor);
-          linesMesh.material.opacity = 0.6;
+        if (hits.length > 0) {
+          linesMesh.material.color.set(accent);
+          linesMesh.material.opacity = 0.7;
         } else {
-          linesMesh.material.color.setHex(0x444444);
+          linesMesh.material.color.setHex(0x333333);
         }
 
         renderer.render(scene, camera);
       }
 
-      // Theme change handler
-      const observer = new MutationObserver(() => {
-        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-        nodeColor.set(accent);
-        bgColor.set(bg);
-        scene.background = bgColor;
-        scene.fog.color = bgColor;
+      const themeObs = new MutationObserver(() => {
+        accent.set(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+        bg.set(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+        scene.background = bg;
+        scene.fog.color = bg;
       });
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      init();
+    })();
+
+    // ===== THREE.JS SKILLS FLOATING NODES =====
+    (function() {
+      const container = document.getElementById('skills-canvas');
+      if (!container) return;
+
+      let scene, camera, renderer, particles;
+      let mouse = new THREE.Vector2(-100, -100);
+      let raycaster = new THREE.Raycaster();
+
+      const accent = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+      const bg = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+
+      function init() {
+        scene = new THREE.Scene();
+        scene.background = bg;
+
+        camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.z = 4;
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const geo = new THREE.BufferGeometry();
+        const count = 40;
+        const pos = [], col = [], vel = [];
+
+        for (let i = 0; i < count; i++) {
+          pos.push((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 4);
+          col.push(accent.r, accent.g, accent.b);
+          vel.push((Math.random() - 0.5) * 0.02, (Math.random() - 0.5) * 0.02, (Math.random() - 0.5) * 0.02);
+        }
+
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+
+        const mat = new THREE.PointsMaterial({ size: 0.06, vertexColors: true, transparent: true, opacity: 0.8 });
+        particles = new THREE.Points(geo, mat);
+        scene.add(particles);
+
+        window.addEventListener('resize', onResize);
+        container.addEventListener('mousemove', onMove);
+
+        animate();
+      }
+
+      function onResize() {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      }
+
+      function onMove(e) {
+        const r = container.getBoundingClientRect();
+        mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = performance.now() * 0.001;
+
+        particles.rotation.y = Math.sin(t * 0.3) * 0.4;
+        particles.rotation.x = Math.cos(t * 0.25) * 0.3;
+
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObject(particles);
+
+        const positions = particles.geometry.attributes.position;
+        const colors = particles.geometry.attributes.color;
+        const count = positions.count;
+
+        for (let i = 0; i < count; i++) {
+          positions.setXYZ(i,
+            positions.getX(i) + (Math.random() - 0.5) * 0.01,
+            positions.getY(i) + (Math.random() - 0.5) * 0.01,
+            positions.getZ(i) + (Math.random() - 0.5) * 0.01
+          );
+
+          const d = Math.sqrt(
+            Math.pow(positions.getX(i), 2) +
+            Math.pow(positions.getY(i), 2) +
+            Math.pow(positions.getZ(i), 2)
+          );
+          if (d > 4) positions.setXYZ(i, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2);
+
+          colors.setXYZ(i, accent.r, accent.g, accent.b);
+        }
+
+        positions.needsUpdate = true;
+        colors.needsUpdate = true;
+
+        renderer.render(scene, camera);
+      }
+
+      const themeObs = new MutationObserver(() => {
+        accent.set(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+        bg.set(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+        scene.background = bg;
+      });
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
       init();
     })();
 
     // ===== EMAILJS =====
-    (function(){
-      emailjs.init("KEiU7_6SqdO_jfBxY"); // replace
-    })();
+    (function(){ emailjs.init("KEiU7_6SqdO_jfBxY"); })();
   </script>
 </body>
 </html>

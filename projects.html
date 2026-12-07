@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="neural">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,53 +7,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.min.js"></script>
   <style>
-    /* ===== DESIGN TOKENS ===== */
+    /* ===== NEURAL CYBERPUNK THEME ===== */
     :root {
-      --bg: #09090b;
-      --surface: #111113;
-      --surface-2: #1a1a1e;
-      --border: rgba(255, 255, 255, 0.05);
-      --text: #e8e8ea;
-      --text-muted: #8a8a92;
-      --text-dim: #55555e;
-      --accent: #e8c547;
-      --accent-dim: #b8a03e;
-      --accent-2: #4ec9b0;
-      --radius: 0.8rem;
+      --bg: #050507;
+      --surface: #0a0a0f;
+      --surface-2: #12121a;
+      --border: rgba(139, 92, 246, 0.15);
+      --text: #e4e4e7;
+      --text-muted: #71717a;
+      --text-dim: #4b4b59;
+      --accent: #8b5cf6;
+      --accent-2: #06b6d4;
+      --accent-3: #f472b6;
+      --radius: 1rem;
       --transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-      --max-width: 1100px;
+      --max-width: 1200px;
     }
 
     [data-theme="light"] {
-      --bg: #f7f5f0;
-      --surface: #efeae0;
-      --surface-2: #e6dcc8;
-      --border: rgba(0, 0, 0, 0.08);
-      --text: #2a2420;
-      --text-muted: #6b6158;
-      --text-dim: #9a8f85;
-      --accent: #c0392b;
-      --accent-dim: #9a3024;
-      --accent-2: #1a5276;
+      --bg: #fafafa;
+      --surface: #f1f1f3;
+      --surface-2: #e7e7ea;
+      --border: rgba(139, 92, 246, 0.2);
+      --text: #18181b;
+      --text-muted: #52525b;
+      --text-dim: #a1a1aa;
+      --accent: #7c3aed;
+      --accent-2: #0891b2;
+      --accent-3: #db2777;
     }
 
     [data-theme="terminal"] {
-      --bg: #050f05;
-      --surface: #0a180a;
-      --surface-2: #0f200f;
-      --border: rgba(0, 255, 65, 0.12);
-      --text: #a8ff80;
-      --text-muted: #4a8a40;
-      --text-dim: #2a5228;
-      --accent: #00ff41;
-      --accent-dim: #00cc34;
-      --accent-2: #00ffff;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #141414;
+      --border: rgba(16, 185, 129, 0.2);
+      --text: #a3fca3;
+      --text-muted: #4ade80;
+      --text-dim: #22c55e;
+      --accent: #10b981;
+      --accent-2: #22d3ee;
+      --accent-3: #f472b6;
     }
 
-    /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -71,92 +70,103 @@
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-color: var(--bg);
       pointer-events: none;
       z-index: 0;
+      opacity: 0.4;
     }
 
-    /* ===== LAYOUT ===== */
     .container {
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 0 2rem;
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
 
-    /* ===== NAV ===== */
+    /* NAV */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
       padding: 1.1rem 0;
-      background: rgba(9, 9, 11, 0.7);
+      background: rgba(5, 5, 7, 0.6);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: background var(--transition), border-color var(--transition);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
-    [data-theme="light"] nav { background: rgba(247, 245, 240, 0.7); }
-    [data-theme="terminal"] nav { background: rgba(5, 15, 5, 0.7); }
+    [data-theme="light"] nav { background: rgba(250, 250, 250, 0.6); }
+    [data-theme="terminal"] nav { background: rgba(0, 0, 0, 0.6); }
 
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
 
     .nav-logo {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .nav-logo span { color: var(--accent); }
 
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-      align-items: center;
+    .nav-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite;
     }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.75rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      transition: color var(--transition);
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width var(--transition);
     }
 
     .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
 
-    /* Theme toggle */
     .theme-switcher {
-      display: flex;
-      gap: 0.35rem;
+      display: flex; gap: 0.3rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 44px;
-      padding: 0.22rem;
+      border-radius: 50px;
+      padding: 0.2rem;
     }
 
     .theme-btn {
-      background: none;
-      border: none;
-      border-radius: 44px;
-      padding: 0.32rem 0.75rem;
-      font-size: 0.68rem;
-      font-family: 'DM Mono', monospace;
-      color: var(--text-dim);
+      background: none; border: none; border-radius: 50px;
+      padding: 0.35rem 0.8rem; font-size: 0.65rem;
+      font-family: 'DM Mono', monospace; color: var(--text-dim);
       transition: all var(--transition);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      letter-spacing: 0.05em; text-transform: uppercase;
       cursor: pointer;
     }
 
@@ -164,147 +174,140 @@
       background: var(--accent);
       color: var(--bg);
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      box-shadow: 0 0 15px var(--accent);
     }
 
     .theme-btn:hover:not(.active) { color: var(--text); }
 
-    /* ===== PAGE HEADER ===== */
+    /* PAGE HEADER */
     .page-header {
       padding: 9rem 0 4rem;
       border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+    }
+
+    #page-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .page-eyebrow {
-      font-size: 0.65rem;
-      letter-spacing: 0.3em;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+      font-size: 0.65rem; letter-spacing: 0.35em; color: var(--accent);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;
       text-transform: uppercase;
     }
 
     .page-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 2.5rem;
-      height: 1px;
-      background: var(--border);
+      content: ''; display: inline-block; width: 2.5rem; height: 1px; background: var(--border);
     }
 
     .page-title {
       font-family: 'Syne', sans-serif;
       font-size: clamp(2.2rem, 6vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 0.95;
+      font-weight: 800; letter-spacing: -0.04em; line-height: 0.95;
       margin-bottom: 1.2rem;
     }
 
     .page-title em {
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      color: var(--accent);
-      font-weight: 300;
+      font-family: 'Fraunces', serif; font-style: italic;
+      color: var(--accent); font-weight: 300;
     }
 
     .page-subtitle {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 520px;
-      line-height: 1.8;
+      color: var(--text-muted); font-size: 0.9rem;
+      max-width: 520px; line-height: 1.8;
     }
 
     .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color var(--transition);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.75rem; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color var(--transition);
       margin-bottom: 2rem;
     }
 
     .back-link:hover { color: var(--accent); }
 
-    /* ===== PROJECTS LIST ===== */
+    /* PROJECTS LIST */
     .projects-list { padding: 5rem 0; }
 
     .project-card {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       margin-bottom: 2px;
-      padding: 2.75rem 3rem;
+      padding: 3rem 3.5rem;
       position: relative;
       overflow: hidden;
-      transition: background var(--transition);
+      transition: all var(--transition);
     }
 
     .project-card:last-child { border-bottom: none; }
 
-    .project-card:hover { background: var(--surface-2); }
+    .project-card:hover {
+      background: var(--surface-2);
+      transform: translateX(8px);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .project-card:hover::before { opacity: 1; }
 
     .project-card-top {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 2.5rem;
+      gap: 3rem;
       align-items: start;
     }
 
     .project-num {
       font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--text-dim);
-      letter-spacing: 0.1em;
+      font-size: 0.7rem; font-weight: 800;
+      color: var(--text-dim); letter-spacing: 0.1em;
       margin-bottom: 0.8rem;
     }
 
     .project-name {
       font-family: 'Syne', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      font-size: 1.5rem; font-weight: 800;
+      letter-spacing: -0.03em; color: var(--text);
       margin-bottom: 0.4rem;
     }
 
     .project-tagline {
       font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-weight: 300;
-      color: var(--accent-2);
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
+      font-style: italic; font-weight: 300;
+      color: var(--accent-2); margin-bottom: 1rem;
+      font-size: 0.95rem;
     }
 
     .project-desc {
       color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.9;
-      max-width: 600px;
-      margin-bottom: 1.5rem;
+      font-size: 0.9rem; line-height: 2;
+      max-width: 600px; margin-bottom: 1.75rem;
     }
 
     .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
+      display: flex; flex-wrap: wrap;
+      gap: 0.6rem; margin-bottom: 1.75rem;
     }
 
     .tech-tag {
-      padding: 0.28rem 0.7rem;
+      padding: 0.35rem 0.8rem;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 30px;
-      font-size: 0.68rem;
-      color: var(--text-muted);
+      border-radius: 40px;
+      font-size: 0.7rem; color: var(--text-muted);
       letter-spacing: 0.04em;
       transition: all var(--transition);
     }
@@ -315,60 +318,47 @@
     }
 
     .project-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 52px;
-      height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       color: var(--text-muted);
-      text-decoration: none;
-      font-size: 1.15rem;
+      text-decoration: none; font-size: 1.2rem;
       transition: all var(--transition);
-      align-self: flex-start;
-      flex-shrink: 0;
+      align-self: flex-start; flex-shrink: 0;
     }
 
     .project-link:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(232, 197, 71, 0.06);
+      background: rgba(139, 92, 246, 0.1);
+      transform: rotate(-6deg);
     }
 
     .toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.2rem;
-      background: transparent;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem; background: transparent;
       border: 1px solid var(--border);
       color: var(--text-muted);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: all var(--transition);
-      cursor: pointer;
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: all var(--transition); cursor: pointer;
       border-radius: var(--radius);
     }
 
     .toggle-btn:hover, .toggle-btn.open {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--accent); color: var(--accent);
     }
 
     .project-details {
-      max-height: 0;
-      overflow: hidden;
+      max-height: 0; overflow: hidden;
       transition: max-height 0.55s ease, margin-top 0.3s;
       border-top: 1px solid var(--border);
       margin-top: 0;
     }
 
     .project-details.active {
-      max-height: 2000px;
-      margin-top: 1.75rem;
+      max-height: 2000px; margin-top: 1.75rem;
     }
 
     .details-grid {
@@ -381,26 +371,21 @@
     }
 
     .detail-box {
-      background: var(--surface);
-      padding: 1.5rem;
+      background: var(--surface); padding: 1.5rem;
       border-right: 1px solid var(--border);
     }
 
     .detail-box:last-child { border-right: none; }
 
     .detail-box h3 {
-      font-size: 0.62rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
+      font-size: 0.62rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent);
       margin-bottom: 1rem;
     }
 
     .detail-img, .detail-video {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      display: block;
+      width: 100%; height: 180px;
+      object-fit: cover; display: block;
       border: 1px solid var(--border);
       border-radius: var(--radius);
     }
@@ -408,283 +393,361 @@
     .detail-img { transition: transform var(--transition); }
     .detail-img:hover { transform: scale(1.02); cursor: zoom-in; }
 
-    /* ===== MODAL ===== */
+    /* MODAL */
     .modal {
-      display: none;
-      position: fixed;
-      z-index: 9990;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      justify-content: center;
-      align-items: center;
+      display: none; position: fixed;
+      z-index: 9990; inset: 0;
+      background: rgba(0,0,0,0.92);
+      justify-content: center; align-items: center;
       padding: 20px;
     }
 
     .modal.open { display: flex; }
 
     .modal-img {
-      max-width: 90%;
-      max-height: 90vh;
+      max-width: 90%; max-height: 90vh;
       object-fit: contain;
       border: 1px solid var(--accent);
       border-radius: var(--radius);
     }
 
     .modal-close {
-      position: absolute;
-      top: 1.5rem;
-      right: 2rem;
-      font-size: 2rem;
-      color: var(--text);
-      line-height: 1;
-      background: none;
-      border: none;
-      font-family: inherit;
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 2rem; color: var(--text);
+      line-height: 1; background: none;
+      border: none; font-family: inherit;
       cursor: pointer;
     }
 
-    /* ===== FOOTER ===== */
+    /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2.5rem 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text-dim);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      position: relative;
-      z-index: 1;
+      padding: 3rem 0;
+      display: flex; justify-content: space-between;
+      align-items: center; color: var(--text-dim);
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      position: relative; z-index: 10;
     }
 
-    /* ===== ANIMATIONS ===== */
+    /* ANIMATIONS */
     .fade-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     .fade-up.visible { opacity: 1; transform: translateY(0); }
 
-    [data-theme="terminal"] .project-name { text-shadow: 0 0 20px rgba(0,255,65,0.2); }
-    [data-theme="terminal"] body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ===== RESPONSIVE ===== */
     @media (max-width: 900px) {
       .details-grid { grid-template-columns: repeat(2, 1fr); }
       .detail-box:nth-child(2) { border-right: none; }
       .detail-box:nth-child(3) { border-top: 1px solid var(--border); border-right: none; grid-column: span 2; }
       .nav-links { display: none; }
-      .project-card { padding: 1.5rem; }
+      .project-card { padding: 2rem; }
       .project-card-top { grid-template-columns: 1fr; }
       .project-link { display: none; }
       .details-grid { grid-template-columns: 1fr; }
       .detail-box { border-right: none !important; border-bottom: 1px solid var(--border); grid-column: span 1 !important; }
       .detail-box:last-child { border-bottom: none; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
     }
 
     @media (max-width: 600px) {
       .container { padding: 0 1.25rem; }
-      .project-card { padding: 1.2rem; }
+      .project-card { padding: 1.5rem; }
       .theme-btn { padding: 0.3rem 0.5rem; font-size: 0.62rem; }
     }
   </style>
 </head>
 <body>
+  <div id="page-canvas"></div>
 
-<div class="page-header">
-  <div class="container">
-    <a href="../index.html" class="back-link fade-up">← Back to Portfolio</a>
-    <div class="page-eyebrow fade-up">All Work</div>
-    <h1 class="page-title fade-up">Things I've<br><em>Built.</em></h1>
-    <p class="page-subtitle fade-up">A full collection of projects spanning computer vision, machine learning, backend systems, and applied AI.</p>
-  </div>
-</div>
-
-<section class="projects-list">
-  <div class="container">
-    <nav>
-      <div class="container nav-inner">
-        <a href="../index.html" class="nav-logo">S<span>.</span>Sreevathsan</a>
-        <ul class="nav-links">
-          <li><a href="../index.html#about">About</a></li>
-          <li><a href="../index.html#projects">Projects</a></li>
-          <li><a href="../index.html#experience">Experience</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
-        <div class="theme-switcher">
-          <button class="theme-btn" data-t="dark" onclick="setTheme('dark')">Dark</button>
-          <button class="theme-btn" data-t="light" onclick="setTheme('light')">Light</button>
-          <button class="theme-btn" data-t="terminal" onclick="setTheme('terminal')">Term</button>
-        </div>
-      </div>
-    </nav>
-
-    <div class="project-card fade-up">
-      <div class="project-card-top">
-        <div>
-          <div class="project-num">Blockchain</div>
-          <h2 class="project-name">Blockchain-Based IPS</h2>
-          <p class="project-tagline">Immutable Intrusion Prevention with ML Detection</p>
-          <p class="project-desc">A real-time intrusion prevention system integrating machine learning detection with blockchain-based immutable logging. XGBoost classifies network traffic patterns while every alert is cryptographically recorded on-chain for tamper-proof audit trails.</p>
-          <div class="project-tech">
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">FastAPI</span>
-            <span class="tech-tag">Blockchain</span>
-            <span class="tech-tag">XGBoost</span>
-          </div>
-          <button class="toggle-btn" onclick="toggleDetails(this)">View Details ↓</button>
-        </div>
-        <a href="#" class="project-link">↗</a>
-      </div>
-      <div class="project-details">
-        <div class="details-grid">
-          <div class="detail-box">
-            <h3>Architecture</h3>
-            <img src="assets/ips/ips-architecture.png" class="detail-img" onclick="openModal(this)" alt="Architecture">
-          </div>
-          <div class="detail-box">
-            <h3>Demo Video</h3>
-            <video controls class="detail-video"><source src="assets/ips/ips-demo.mp4" type="video/mp4"></video>
-          </div>
-          <div class="detail-box">
-            <h3>Output</h3>
-            <img src="assets/ips/ips-output.png" class="detail-img" onclick="openModal(this)" alt="Output">
-          </div>
-        </div>
+  <nav>
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo">S<span>.</span>Sreevathsan<div class="nav-dot"></div></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="theme-switcher">
+        <button class="theme-btn active" data-t="neural" onclick="setTheme('neural')">Neural</button>
+        <button class="theme-btn" data-t="light" onclick="setTheme('light')">Light</button>
+        <button class="theme-btn" data-t="terminal" onclick="setTheme('terminal')">Term</button>
       </div>
     </div>
+  </nav>
 
-    <div class="project-card fade-up">
-      <div class="project-card-top">
-        <div>
-          <div class="project-num">Computer Vision</div>
-          <h2 class="project-name">SpeedCamera</h2>
-          <p class="project-tagline">Real-Time Traffic Violation Detection System</p>
-          <p class="project-desc">A production-grade traffic monitoring pipeline using YOLOv8 for vehicle detection and ByteTrack for multi-object tracking across live CCTV feeds. GPU-accelerated with TensorRT+CUDA for real-time 30+ FPS inference with a live React dashboard.</p>
-          <div class="project-tech">
-            <span class="tech-tag">YOLOv8</span>
-            <span class="tech-tag">OpenCV</span>
-            <span class="tech-tag">TensorRT</span>
-            <span class="tech-tag">CUDA</span>
-            <span class="tech-tag">ByteTrack</span>
-            <span class="tech-tag">FastAPI</span>
-            <span class="tech-tag">React.js</span>
-          </div>
-          <button class="toggle-btn" onclick="toggleDetails(this)">View Details ↓</button>
-        </div>
-        <a href="https://github.com/SreevathsanS/SpeedCamera" target="_blank" class="project-link">↗</a>
-      </div>
-      <div class="project-details">
-        <div class="details-grid">
-          <div class="detail-box">
-            <h3>Architecture</h3>
-            <img src="assets/speed/speed-architecture.png" class="detail-img" onclick="openModal(this)" alt="Architecture">
-          </div>
-          <div class="detail-box">
-            <h3>Demo Video</h3>
-            <video controls class="detail-video"><source src="assets/speed/speed-demo.mp4" type="video/mp4"></video>
-          </div>
-          <div class="detail-box">
-            <h3>Output</h3>
-            <img src="assets/speed/speed-output.png" class="detail-img" onclick="openModal(this)" alt="Output">
-          </div>
-        </div>
-      </div>
+  <div class="page-header">
+    <div class="container">
+      <a href="../index.html" class="back-link fade-up">← Back to Portfolio</a>
+      <div class="page-eyebrow fade-up">All Work</div>
+      <h1 class="page-title fade-up">Things I've<br><em>Built.</em></h1>
+      <p class="page-subtitle fade-up">A full collection of projects spanning computer vision, machine learning, backend systems, and applied AI.</p>
     </div>
+  </div>
 
-    <div class="project-card fade-up">
-      <div class="project-card-top">
-        <div>
-          <div class="project-num">NLP / RAG</div>
-          <h2 class="project-name">Mini ChatPDF</h2>
-          <p class="project-tagline">RAG-Powered PDF Query System</p>
-          <p class="project-desc">RAG-based system enabling users to query PDFs using natural language. FAISS vector search retrieves semantically relevant chunks, fed to a locally running Mistral model via Ollama for context-aware answers — no cloud API required.</p>
-          <div class="project-tech">
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">Streamlit</span>
-            <span class="tech-tag">FAISS</span>
-            <span class="tech-tag">Sentence Transformers</span>
-            <span class="tech-tag">Ollama (Mistral)</span>
-          </div>
-          <button class="toggle-btn" onclick="toggleDetails(this)">View Details ↓</button>
-        </div>
-        <a href="https://github.com/SreevathsanS/Chatpdf" target="_blank" class="project-link">↗</a>
-      </div>
-      <div class="project-details">
-        <div class="details-grid">
-          <div class="detail-box">
-            <h3>Architecture</h3>
-            <img src="../assets/chatpdf/architecture.png" class="detail-img" onclick="openModal(this)" alt="Architecture">
-          </div>
-          <div class="detail-box">
-            <h3>Demo Video</h3>
-            <video controls class="detail-video"><source src="../assets/chatpdf/demo.mp4" type="video/mp4"></video>
-          </div>
-          <div class="detail-box">
-            <h3>Output</h3>
-            <img src="../assets/chatpdf/output.png" class="detail-img" onclick="openModal(this)" alt="Output">
+  <section class="projects-list">
+    <div class="container">
+      <nav>
+        <div class="container nav-inner">
+          <a href="../index.html" class="nav-logo">S<span>.</span>Sreevathsan<div class="nav-dot"></div></a>
+          <ul class="nav-links">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#experience">Experience</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+          <div class="theme-switcher">
+            <button class="theme-btn active" data-t="neural" onclick="setTheme('neural')">Neural</button>
+            <button class="theme-btn" data-t="light" onclick="setTheme('light')">Light</button>
+            <button class="theme-btn" data-t="terminal" onclick="setTheme('terminal')">Term</button>
           </div>
         </div>
+      </nav>
+
+      <div class="project-card fade-up">
+        <div class="project-card-top">
+          <div>
+            <div class="project-num">Blockchain</div>
+            <h2 class="project-name">Blockchain-Based IPS</h2>
+            <p class="project-tagline">Immutable Intrusion Prevention with ML Detection</p>
+            <p class="project-desc">A real-time intrusion prevention system integrating machine learning detection with blockchain-based immutable logging. XGBoost classifies network traffic patterns while every alert is cryptographically recorded on-chain for tamper-proof audit trails.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Blockchain</span>
+              <span class="tech-tag">XGBoost</span>
+            </div>
+            <button class="toggle-btn" onclick="toggleDetails(this)">View Details ↓</button>
+          </div>
+          <a href="#" class="project-link">↗</a>
+        </div>
+        <div class="project-details">
+          <div class="details-grid">
+            <div class="detail-box">
+              <h3>Architecture</h3>
+              <img src="assets/ips/ips-architecture.png" class="detail-img" onclick="openModal(this)" alt="Architecture">
+            </div>
+            <div class="detail-box">
+              <h3>Demo Video</h3>
+              <video controls class="detail-video"><source src="assets/ips/ips-demo.mp4" type="video/mp4"></video>
+            </div>
+            <div class="detail-box">
+              <h3>Output</h3>
+              <img src="assets/ips/ips-output.png" class="detail-img" onclick="openModal(this)" alt="Output">
+            </div>
+          </div>
+        </div>
       </div>
+
+      <div class="project-card fade-up">
+        <div class="project-card-top">
+          <div>
+            <div class="project-num">Computer Vision</div>
+            <h2 class="project-name">SpeedCamera</h2>
+            <p class="project-tagline">Real-Time Traffic Violation Detection System</p>
+            <p class="project-desc">A production-grade traffic monitoring pipeline using YOLOv8 for vehicle detection and ByteTrack for multi-object tracking across live CCTV feeds. GPU-accelerated with TensorRT+CUDA for real-time 30+ FPS inference with a live React dashboard.</p>
+            <div class="project-tech">
+              <span class="tech-tag">YOLOv8</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">TensorRT</span>
+              <span class="tech-tag">CUDA</span>
+              <span class="tech-tag">ByteTrack</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">React.js</span>
+            </div>
+            <button class="toggle-btn" onclick="toggleDetails(this)">View Details ↓</button>
+          </div>
+          <a href="https://github.com/SreevathsanS/SpeedCamera" target="_blank" class="project-link">↗</a>
+        </div>
+        <div class="project-details">
+          <div class="details-grid">
+            <div class="detail-box">
+              <h3>Architecture</h3>
+              <img src="assets/speed/speed-architecture.png" class="detail-img" onclick="openModal(this)" alt="Architecture">
+            </div>
+            <div class="detail-box">
+              <h3>Demo Video</h3>
+              <video controls class="detail-video"><source src="assets/speed/speed-demo.mp4" type="video/mp4"></video>
+            </div>
+            <div class="detail-box">
+              <h3>Output</h3>
+              <img src="assets/speed/speed-output.png" class="detail-img" onclick="openModal(this)" alt="Output">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-card-top">
+          <div>
+            <div class="project-num">NLP / RAG</div>
+            <h2 class="project-name">Mini ChatPDF</h2>
+            <p class="project-tagline">RAG-Powered PDF Query System</p>
+            <p class="project-desc">RAG-based system enabling users to query PDFs using natural language. FAISS vector search retrieves semantically relevant chunks, fed to a locally running Mistral model via Ollama for context-aware answers — no cloud API required.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Streamlit</span>
+              <span class="tech-tag">FAISS</span>
+              <span class="tech-tag">Sentence Transformers</span>
+              <span class="tech-tag">Ollama (Mistral)</span>
+            </div>
+            <button class="toggle-btn" onclick="toggleDetails(this)">View Details ↓</button>
+          </div>
+          <a href="https://github.com/SreevathsanS/Chatpdf" target="_blank" class="project-link">↗</a>
+        </div>
+        <div class="project-details">
+          <div class="details-grid">
+            <div class="detail-box">
+              <h3>Architecture</h3>
+              <img src="../assets/chatpdf/architecture.png" class="detail-img" onclick="openModal(this)" alt="Architecture">
+            </div>
+            <div class="detail-box">
+              <h3>Demo Video</h3>
+              <video controls class="detail-video"><source src="../assets/chatpdf/demo.mp4" type="video/mp4"></video>
+            </div>
+            <div class="detail-box">
+              <h3>Output</h3>
+              <img src="../assets/chatpdf/output.png" class="detail-img" onclick="openModal(this)" alt="Output">
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
+  </section>
 
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+      <span>© 2026 Sreevathsan S</span>
+      <span>Chennai, India · +91 79047 44925</span>
+    </div>
+  </footer>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <img id="modalImg" class="modal-img">
   </div>
-</section>
 
-<footer>
-  <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-    <span>© 2026 Sreevathsan S</span>
-    <span>Chennai, India · +91 79047 44925</span>
-  </div>
-</footer>
+  <script>
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+      localStorage.setItem('portfolio-theme', t);
+    }
+    setTheme(localStorage.getItem('portfolio-theme') || 'neural');
 
-<div id="imageModal" class="modal" onclick="closeModal()">
-  <button class="modal-close" onclick="closeModal()">×</button>
-  <img id="modalImg" class="modal-img">
-</div>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      observer.observe(el);
+    });
+    setTimeout(() => {
+      document.querySelectorAll('.page-header .fade-up').forEach(el => el.classList.add('visible'));
+    }, 100);
 
-<script>
-  function setTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
-    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
-    localStorage.setItem('portfolio-theme', t);
-  }
-  setTheme(localStorage.getItem('portfolio-theme') || 'dark');
+    // Three.js floating particles for projects page header
+    (function() {
+      const container = document.getElementById('page-canvas');
+      if (!container) return;
+      let scene, camera, renderer, particles;
+      let mouse = new THREE.Vector2(-100, -100);
+      const accent = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+      const bg = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach((el, i) => {
-    el.style.transitionDelay = (i % 4) * 0.08 + 's';
-    observer.observe(el);
-  });
-  setTimeout(() => {
-    document.querySelectorAll('.page-header .fade-up').forEach(el => el.classList.add('visible'));
-  }, 100);
+      function init() {
+        scene = new THREE.Scene();
+        scene.background = bg;
+        camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.z = 5;
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
 
-  function toggleDetails(btn) {
-    const details = btn.closest('.project-card').querySelector('.project-details');
-    const isOpen = details.classList.contains('active');
-    details.classList.toggle('active', !isOpen);
-    btn.classList.toggle('open', !isOpen);
-    btn.textContent = isOpen ? 'View Details ↓' : 'Hide Details ↑';
-  }
+        const geo = new THREE.BufferGeometry();
+        const count = 40;
+        const pos = [], col = [], vel = [];
+        for (let i = 0; i < count; i++) {
+          pos.push((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6);
+          col.push(accent.r, accent.g, accent.b);
+          vel.push((Math.random() - 0.5) * 0.03, (Math.random() - 0.5) * 0.03, (Math.random() - 0.5) * 0.03);
+        }
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+        const mat = new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.7 });
+        particles = new THREE.Points(geo, mat);
+        scene.add(particles);
 
-  function openModal(img) {
-    document.getElementById('modalImg').src = img.src;
-    document.getElementById('imageModal').classList.add('open');
-  }
-  function closeModal() { document.getElementById('imageModal').classList.remove('open'); }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-</script>
+        window.addEventListener('resize', () => {
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+        container.addEventListener('mousemove', e => {
+          const r = container.getBoundingClientRect();
+          mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+          mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+        });
+
+        const raycaster = new THREE.Raycaster();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = performance.now() * 0.001;
+          particles.rotation.y = Math.sin(t * 0.2) * 0.3;
+          particles.rotation.x = Math.cos(t * 0.25) * 0.2;
+
+          const positions = particles.geometry.attributes.position;
+          const colors = particles.geometry.attributes.color;
+          const count = positions.count;
+          for (let i = 0; i < count; i++) {
+            positions.setXYZ(i,
+              positions.getX(i) + vel[i * 3],
+              positions.getY(i) + vel[i * 3 + 1],
+              positions.getZ(i) + vel[i * 3 + 2]
+            );
+            const d = Math.sqrt(Math.pow(positions.getX(i),2)+Math.pow(positions.getY(i),2)+Math.pow(positions.getZ(i),2));
+            if (d > 5) {
+              positions.setXYZ(i, (Math.random()-0.5)*2, (Math.random()-0.5)*2, (Math.random()-0.5)*2);
+              vel[i*3] = (Math.random()-0.5)*0.03;
+              vel[i*3+1] = (Math.random()-0.5)*0.03;
+              vel[i*3+2] = (Math.random()-0.5)*0.03;
+            }
+            colors.setXYZ(i, accent.r, accent.g, accent.b);
+          }
+          positions.needsUpdate = true;
+          colors.needsUpdate = true;
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      const themeObs = new MutationObserver(() => {
+        accent.set(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+        bg.set(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+        scene.background = bg;
+      });
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      init();
+    })();
+
+    function toggleDetails(btn) {
+      const details = btn.closest('.project-card').querySelector('.project-details');
+      const isOpen = details.classList.contains('active');
+      details.classList.toggle('active', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+      btn.textContent = isOpen ? 'View Details ↓' : 'Hide Details ↑';
+    }
+
+    function openModal(img) {
+      document.getElementById('modalImg').src = img.src;
+      document.getElementById('imageModal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('imageModal').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
 </body>
 </html>
