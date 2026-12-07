@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.min.js"></script>
   <style>
     /* ===== DESIGN TOKENS ===== */
     :root {
@@ -300,67 +301,14 @@
       justify-content: center;
     }
 
-    .nn-canvas {
-      position: relative;
-      width: 100%;
-      height: 100%;
+    #nn-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       max-width: 420px;
       max-height: 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      z-index: 0;
     }
-
-    .nn-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
-    }
-
-    .nn-connection {
-      stroke: var(--border);
-      stroke-width: 1;
-      fill: none;
-      opacity: 0.4;
-      transition: stroke var(--transition), opacity var(--transition);
-    }
-
-    .nn-connection.active {
-      stroke: var(--accent);
-      opacity: 0.9;
-    }
-
-    .nn-node {
-      fill: var(--surface-2);
-      stroke: var(--border);
-      stroke-width: 1.5;
-      transition: fill var(--transition), stroke var(--transition), r var(--transition);
-      cursor: pointer;
-    }
-
-    .nn-node:hover {
-      fill: var(--accent);
-      stroke: var(--accent);
-      r: 5;
-    }
-
-    .nn-node.active {
-      fill: var(--accent);
-      stroke: var(--accent);
-      r: 5;
-    }
-
-    .nn-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      fill: var(--text-muted);
-      pointer-events: none;
-      user-select: none;
-      transition: fill var(--transition);
-    }
-
-    .nn-label.active { fill: var(--accent); }
 
     .hero-tag {
       position: absolute;
@@ -952,44 +900,7 @@
         </div>
         <div class="hero-visual fade-up">
           <div class="hero-tag">// AI/ML Engineer</div>
-          <div class="nn-canvas">
-            <svg class="nn-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
-                  <polygon points="0 0, 10 3.5, 0 7" fill="var(--accent)" />
-                </marker>
-              </defs>
-              <!-- Connections -->
-              <line class="nn-connection" x1="110" y1="140" x2="190" y2="200" />
-              <line class="nn-connection" x1="110" y1="140" x2="210" y2="120" />
-              <line class="nn-connection" x1="190" y2="200" x2="270" y2="260" />
-              <line class="nn-connection" x1="210" y1="120" x2="270" y2="60" />
-              <line class="nn-connection" x1="270" y2="260" x2="330" y2="300" />
-              <line class="nn-connection" x1="270" y1="60" x2="330" y2="40" />
-              <line class="nn-connection" x1="190" y2="200" x2="140" y2="280" />
-              <line class="nn-connection" x1="210" y1="120" x2="150" y2="60" />
-              <!-- Nodes -->
-              <circle class="nn-node" cx="110" cy="140" r="4" />
-              <circle class="nn-node" cx="190" cy="200" r="4" />
-              <circle class="nn-node" cx="210" cy="120" r="4" />
-              <circle class="nn-node" cx="270" cy="260" r="4" />
-              <circle class="nn-node" cx="270" cy="60" r="4" />
-              <circle class="nn-node" cx="330" cy="300" r="4" />
-              <circle class="nn-node" cx="330" cy="40" r="4" />
-              <circle class="nn-node" cx="140" cy="280" r="4" />
-              <circle class="nn-node" cx="150" cy="60" r="4" />
-              <!-- Labels -->
-              <text class="nn-label" x="105" y="130">input</text>
-              <text class="nn-label" x="185" y="210">hidden</text>
-              <text class="nn-label" x="205" y="110">hidden</text>
-              <text class="nn-label" x="265" y="270">output</text>
-              <text class="nn-label" x="265" y="50">hidden</text>
-              <text class="nn-label" x="325" y="310">result</text>
-              <text class="nn-label" x="325" y="30">score</text>
-              <text class="nn-label" x="135" y="290">bias</text>
-              <text class="nn-label" x="145" y="50">weight</text>
-            </svg>
-          </div>
+          <div id="nn-canvas"></div>
           <div class="hero-badge">Open to Work</div>
         </div>
       </div>
@@ -1391,6 +1302,185 @@
         labels.forEach(label => label.classList.remove('active'));
       });
     });
+
+    // ===== THREE.JS 3D NEURAL NETWORK =====
+    (function() {
+      const container = document.getElementById('nn-canvas');
+      if (!container) return;
+
+      let scene, camera, renderer, nodesMesh, linesMesh, nodesGroup, linesGroup;
+      let nodeObjects = [], connectionObjects = [];
+      let mouse = new THREE.Vector2(-100, -100);
+      let raycaster = new THREE.Raycaster();
+      let animationId;
+
+      const nodeColor = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+      const nodeColorDim = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--text-dim').trim());
+      const bgColor = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+
+      // Network layout: 3 layers
+      const layers = [
+        { x: -2.5, count: 3, label: 'input' },
+        { x: 0, count: 4, label: 'hidden' },
+        { x: 2.5, count: 3, label: 'output' }
+      ];
+
+      function init() {
+        scene = new THREE.Scene();
+        scene.background = bgColor;
+        scene.fog = new THREE.Fog(bgColor, 2, 8);
+
+        camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 0, 7);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        nodesGroup = new THREE.Group();
+        linesGroup = new THREE.Group();
+        scene.add(nodesGroup);
+        scene.add(linesGroup);
+
+        // Ambient light
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        // Point light
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        // Create nodes
+        const nodeGeo = new THREE.SphereGeometry(0.08, 16, 16);
+        const nodeMat = new THREE.MeshStandardMaterial({ color: nodeColorDim, roughness: 0.2, metalness: 0.1 });
+
+        let nodeId = 0;
+        layers.forEach((layer, layerIdx) => {
+          const startY = -(layer.count - 1) * 0.5;
+          for (let i = 0; i < layer.count; i++) {
+            const node = new THREE.Mesh(nodeGeo, nodeMat);
+            node.position.set(layer.x, startY + i * 0.5, (Math.random() - 0.5) * 0.5);
+            node.userData = { id: nodeId++, layer: layerIdx, index: i, originalY: node.position.y };
+            nodesGroup.add(node);
+            nodeObjects.push(node);
+          }
+        });
+
+        // Create connections between adjacent layers
+        const lineGeo = new THREE.BufferGeometry();
+        const lineMat = new THREE.LineBasicMaterial({ color: 0x444444, transparent: true, opacity: 0.3 });
+
+        const positions = [];
+        const lineUserData = [];
+
+        for (let l = 0; l < layers.length - 1; l++) {
+          const layerA = layers[l];
+          const layerB = layers[l + 1];
+          const nodesA = nodeObjects.filter(n => n.userData.layer === l);
+          const nodesB = nodeObjects.filter(n => n.userData.layer === l + 1);
+
+          nodesA.forEach(a => {
+            nodesB.forEach(b => {
+              positions.push(a.position.x, a.position.y, a.position.z);
+              positions.push(b.position.x, b.position.y, b.position.z);
+              lineUserData.push({ a: a, b: b, active: false });
+            });
+          });
+        }
+
+        lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        linesMesh = new THREE.LineSegments(lineGeo, lineMat);
+        linesGroup.add(linesMesh);
+        connectionObjects = lineUserData;
+
+        // Responsive
+        window.addEventListener('resize', onWindowResize);
+        container.addEventListener('mousemove', onMouseMove);
+        container.addEventListener('mouseleave', () => { mouse.set(-100, -100); });
+
+        animate();
+      }
+
+      function onWindowResize() {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      }
+
+      function onMouseMove(event) {
+        const rect = container.getBoundingClientRect();
+        mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      }
+
+      function animate() {
+        animationId = requestAnimationFrame(animate);
+
+        const time = performance.now() * 0.001;
+
+        // Slow auto-rotation
+        nodesGroup.rotation.y = Math.sin(time * 0.3) * 0.3;
+        nodesGroup.rotation.x = Math.cos(time * 0.2) * 0.1;
+        linesGroup.rotation.y = nodesGroup.rotation.y;
+        linesGroup.rotation.x = nodesGroup.rotation.x;
+
+        // Raycasting for hover
+        raycaster.setFromCamera(mouse, camera);
+        const intersects = raycaster.intersectObjects(nodeObjects);
+
+        // Reset all
+        nodeObjects.forEach(n => {
+          n.material.color.set(nodeColorDim);
+          n.scale.setScalar(1);
+        });
+        connectionObjects.forEach(c => { c.active = false; });
+
+        if (intersects.length > 0) {
+          const hit = intersects[0].object;
+          hit.material.color.set(nodeColor);
+          hit.scale.setScalar(1.5);
+
+          // Highlight connections
+          connectionObjects.forEach(c => {
+            if (c.a === hit || c.b === hit) {
+              c.active = true;
+            }
+          });
+        }
+
+        // Update line colors based on active state
+        const colors = linesMesh.geometry.attributes.position;
+        // We need to update vertex colors - simpler approach: recreate material opacity
+        // Since LineSegments doesn't support per-segment color easily without BufferAttribute colors,
+        // we'll animate all lines subtly instead
+        const pulse = Math.sin(time * 2) * 0.3 + 0.7;
+        linesMesh.material.opacity = pulse * 0.3;
+
+        if (intersects.length > 0) {
+          linesMesh.material.color.set(nodeColor);
+          linesMesh.material.opacity = 0.6;
+        } else {
+          linesMesh.material.color.setHex(0x444444);
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // Theme change handler
+      const observer = new MutationObserver(() => {
+        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+        nodeColor.set(accent);
+        bgColor.set(bg);
+        scene.background = bgColor;
+        scene.fog.color = bgColor;
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      init();
+    })();
 
     // ===== EMAILJS =====
     (function(){
