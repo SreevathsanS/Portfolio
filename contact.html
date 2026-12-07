@@ -50,20 +50,6 @@
       background-image: var(--noise); pointer-events: none; z-index: 0;
     }
 
-    * { cursor: none !important; }
-    #cursor {
-      position: fixed; width: 10px; height: 10px;
-      background: var(--accent); border-radius: 50%;
-      pointer-events: none; z-index: 9999;
-      transition: transform 0.1s, opacity 0.3s; mix-blend-mode: difference;
-    }
-    #cursor-ring {
-      position: fixed; width: 32px; height: 32px;
-      border: 1px solid var(--accent); border-radius: 50%;
-      pointer-events: none; z-index: 9998;
-      transition: all 0.12s ease-out; opacity: 0.5;
-    }
-
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
@@ -244,9 +230,6 @@
 </head>
 <body>
 
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-
 <nav>
   <div class="container nav-inner">
     <a href="index.html" class="nav-logo">S<span>.</span>Sreevathsan</a>
@@ -281,7 +264,7 @@
             <div>
               <div class="contact-detail-label">Email</div>
               <div class="contact-detail-value">
-                <a href="mailto:sreevathsan25@gmail.com">sreevathsan25@gmail.com</a>
+                <a href="mailto:sreevathsan2510@gmail.com">sreevathsan2510@gmail.com</a>
               </div>
             </div>
           </div>
@@ -299,7 +282,7 @@
             <div>
               <div class="contact-detail-label">GitHub</div>
               <div class="contact-detail-value">
-                <a href="https://github.com/sreevathsanS" target="_blank">github.com/sreevathsanS</a>
+                <a href="https://github.com/SreevathsanS" target="_blank">github.com/SreevathsanS</a>
               </div>
             </div>
           </div>
@@ -347,19 +330,6 @@
 </footer>
 
 <script>
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx - 5 + 'px'; cursor.style.top = my - 5 + 'px';
-  });
-  (function animateRing() {
-    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-    ring.style.left = rx - 16 + 'px'; ring.style.top = ry - 16 + 'px';
-    requestAnimationFrame(animateRing);
-  })();
-
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
